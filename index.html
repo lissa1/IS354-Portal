@@ -1,0 +1,237 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Учебный портал группы И354Б"><title>И354Б — Учебный портал</title><link rel="stylesheet" href="css/bootstrap.min.css"><link rel="stylesheet" href="css/style.css"></head><body><header class="site-header sticky-top">
+  <nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm" aria-label="Основная навигация">
+    <div class="container-xxl px-3 px-lg-4">
+      <a class="navbar-brand portal-logo d-flex align-items-center gap-2" href="/" aria-label="Учебный портал И354Б">
+        <img src="assets/logo.png" alt="Герб БГТУ «ВОЕНМЕХ» имени Д. Ф. Устинова" class="portal-logo-image">
+        <span>И354<span>Б</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-lg-3 mb-2 mb-lg-0 nav-pages">
+          <li class="nav-item"><a class="nav-link" href="/" data-page-link>Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="/schedule.php" data-page-link>Расписание</a></li>
+          <li class="nav-item"><a class="nav-link" href="/subjects.php" data-page-link>Предметы</a></li>
+          <li class="nav-item"><a class="nav-link" href="/files.php" data-page-link>Файлы</a></li>
+          <li class="nav-item"><a class="nav-link" href="/deadlines.php" data-page-link>Дедлайны</a></li>
+          <li class="nav-item"><a class="nav-link" href="/cabinet.php" data-page-link>Личный кабинет</a></li>
+        </ul>
+        <form class="site-search ms-lg-auto" role="search" action="/files.php" method="get">
+          <label class="visually-hidden" for="globalSearch">Поиск по сайту</label>
+          <div class="input-group"><span class="input-group-text bg-white" aria-hidden="true">⌕</span><input id="globalSearch" name="q" class="form-control" type="search" autocomplete="off" placeholder="Поиск по предметам, файлам и расписанию"></div>
+          <div id="globalResults" class="search-results" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container-xxl px-3 px-lg-4 py-4 py-lg-5">
+
+    <!-- Приветственный блок -->
+    <section class="dashboard-hero mb-4">
+        <div class="eyebrow">
+            БГТУ «ВОЕНМЕХ» · Группа И354Б
+        </div>
+
+        <h1>Всё для учёбы в одном месте</h1>
+
+        <p>
+            Расписание, учебные материалы,
+            дисциплины и задания.
+        </p>
+
+        <div id="dashboardDate" class="dashboard-date">
+            Загрузка даты...
+        </div>
+
+        <div class="dashboard-stats">
+            <div>
+                <strong id="materialCount">23</strong>
+                <span>Материала</span>
+            </div>
+            <div>
+                <strong>9</strong>
+                <span>Дисциплин</span>
+            </div>
+            <div>
+                <strong>ПН–ПТ</strong>
+                <span>Учебные дни</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Быстрая навигация -->
+    <section class="mb-4">
+        <h2 class="dashboard-heading">
+            Быстрый доступ
+        </h2>
+
+        <div class="dashboard-links">
+
+            <a class="quick-card" href="/schedule.php">
+
+<span class="quick-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="1.7" stroke-linecap="round"
+         stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="16" rx="2"/>
+        <path d="M16 3v4M8 3v4M3 10h18"/>
+        <path d="M8 14h2M14 14h2M8 17h2M14 17h2"/>
+    </svg>
+</span>
+
+                <strong>Расписание</strong>
+                <small>Учебные занятия</small>
+            </a>
+
+            <a class="quick-card" href="/subjects.php">
+                
+<span class="quick-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="1.7" stroke-linecap="round"
+         stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 7c-3-3-7-3-10-2v15c3-1 7-1 10 2"/>
+        <path d="M12 7c3-3 7-3 10-2v15c-3-1-7-1-10 2"/>
+        <path d="M12 7v15"/>
+    </svg>
+</span>
+
+                <strong>Предметы</strong>
+                <small>Дисциплины группы</small>
+            </a>
+
+            <a class="quick-card" href="/files.php">
+                
+<span class="quick-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="1.7" stroke-linecap="round"
+         stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 19V5a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v2"/>
+        <path d="M3 19l3-9h16l-3 9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+    </svg>
+</span>
+
+                <strong>Материалы</strong>
+                <small>Учебные документы</small>
+            </a>
+
+            <a class="quick-card" href="/deadlines.php">
+                
+<span class="quick-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="1.7" stroke-linecap="round"
+         stroke-linejoin="round" aria-hidden="true">
+        <rect x="8" y="2" width="8" height="4" rx="1"/>
+        <path d="M16 4h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3"/>
+        <path d="M9 10h7M9 14h7M9 18h7"/>
+        <path d="M6 10h.1M6 14h.1M6 18h.1"/>
+    </svg>
+</span>
+
+                <strong>Дедлайны</strong>
+                <small>Мои задания</small>
+            </a>
+
+            <a class="quick-card" href="/cabinet.php">
+                
+<span class="quick-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="1.7" stroke-linecap="round"
+         stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="7" r="4"/>
+        <path d="M4 22v-3a8 8 0 0 1 16 0v3"/>
+    </svg>
+</span>
+
+                <strong>Личный кабинет</strong>
+                <small>Управление профилем</small>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Учебные инструменты -->
+    <section class="row g-4">
+
+        <div class="col-lg-7">
+            <article class="dashboard-panel h-100">
+
+                <h2 class="dashboard-heading">
+                    Занятия сегодня
+                </h2>
+
+                <div class="mb-3">
+                    <label for="dashboardWeek"
+                           class="form-label small">
+                        Учебная неделя
+                    </label>
+
+                    <select id="dashboardWeek"
+                            class="form-select">
+                        <option value="odd">
+                            Нечётная неделя
+                        </option>
+                        <option value="even">
+                            Чётная неделя
+                        </option>
+                    </select>
+                </div>
+
+                <div id="todaySchedule">
+                    Загрузка расписания...
+                </div>
+
+                <a class="btn btn-outline-primary mt-3"
+                   href="/schedule.php">
+                    Полное расписание →
+                </a>
+
+            </article>
+        </div>
+
+        <div class="col-lg-5">
+            <article class="dashboard-panel h-100">
+
+                <h2 class="dashboard-heading">
+                    Ближайшие дедлайны
+                </h2>
+
+                <div id="nearestDeadlines">
+                    Загрузка заданий...
+                </div>
+
+                <a class="btn btn-primary mt-3"
+                   href="/deadlines.php">
+                    + Добавить дедлайн
+                </a>
+
+            </article>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container-xxl px-3 px-lg-4">
+    <div class="row g-4">
+      <div class="col-lg-5 col-md-6">
+        <div class="footer-brand">Наместникова Лиза · И354Б</div>
+        <p class="footer-text mb-2">Учебный портал группы И354Б.</p>
+        <p class="footer-text mb-0">Контактная информация для связи по вопросам сайта и учебных материалов.</p>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="footer-title">Контакты</div>
+        <div class="footer-links">
+          <a href="mailto:e-namestnikova@inbox.ru">e-namestnikova@inbox.ru</a>
+          <a href="https://vk.ru/lizanamestnikova" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+          <a href="https://t.me/lissa_aftg" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 · Наместникова Лиза · группа И354Б</div>
+  </div>
+</footer><script src="js/bootstrap.bundle.min.js"></script><script src="js/api.js"></script>
+<script src="js/schedule-api.js"></script>
+<script src="js/materials-api.js"></script>
+<script src="js/app.js"></script></body></html>

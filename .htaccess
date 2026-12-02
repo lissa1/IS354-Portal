@@ -1,0 +1,25 @@
+# Запрет просмотра содержимого папок
+Options -Indexes
+
+# Главная страница
+DirectoryIndex index.php index.html
+
+# Защита служебных файлов
+<FilesMatch "(?i)(^\.|\.sql$|\.bak$|\.log$|\.ini$|\.env$|\.zip$|^README\.txt$)">
+    Require all denied
+</FilesMatch>
+
+# Заголовки безопасности
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Перенаправление старых адресов страниц
+RewriteEngine On
+
+RewriteRule ^schedule\.html$ schedule.php [R=302,L]
+RewriteRule ^subjects\.html$ subjects.php [R=302,L]
+RewriteRule ^files\.html$ files.php [R=302,L]

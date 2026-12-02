@@ -1,0 +1,20 @@
+# Конфиденциальные настройки
+/config/database.php
+/config/invite.php
+.env
+.env.*
+
+# Учебные документы
+/materials/
+
+# Базы данных и резервные копии
+*.sql
+*.zip
+*.rar
+*.bak
+*.log
+
+# Служебные файлы
+.vscode/
+.DS_Store
+Thumbs.db
