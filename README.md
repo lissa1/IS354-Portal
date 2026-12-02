@@ -125,6 +125,40 @@ IS354-Portal/
 └── README.md
 ```
 
+## Архитектура приложения
+
+Проект построен на клиент-серверной архитектуре.
+
+Клиентская часть отвечает за отображение интерфейса
+и взаимодействие с пользователем. Серверная часть
+обрабатывает запросы, проверяет права доступа
+и взаимодействует с базой данных.
+
+```mermaid
+flowchart TD
+    A["Пользователь"] --> B["Браузер"]
+    B -->|HTTPS| C["Apache / Alwaysdata"]
+    C --> D["Frontend: HTML, CSS, Bootstrap, JS"]
+    C --> E["Backend: PHP 8.4"]
+    D <-->|JSON API| E
+    E --> F["Авторизация и сессии"]
+    E --> G["Административная панель"]
+    E --> H["Защищённое скачивание"]
+    E -->|PDO / SQL| I[("MySQL")]
+    H --> J["Хранилище документов"]
+    G --> J
+    G --> I
+```
+
+### Уровни архитектуры
+
+- Presentation Layer — пользовательский интерфейс.
+- Application Layer — серверная логика PHP.
+- Data Access Layer — взаимодействие с БД через PDO.
+- Database Layer — реляционная база данных MySQL.
+- Storage Layer — хранение учебных документов.
+
+
 ## База данных
 
 Основные таблицы:
@@ -136,6 +170,99 @@ IS354-Portal/
 - deadlines — персональные задания;
 - feedback — обратная связь;
 - auth_attempts — попытки авторизации.
+
+### ER-диаграмма базы данных
+
+```mermaid
+erDiagram
+    USERS ||--o{ DEADLINES : creates
+    USERS o|--o{ FEEDBACK : sends
+    SUBJECTS ||--o{ SCHEDULE : contains
+    SUBJECTS ||--o{ MATERIALS : contains
+    SUBJECTS o|--o{ DEADLINES : relates
+
+    USERS {
+        int id PK
+        varchar name
+        varchar email
+        varchar password_hash
+        varchar group_name
+        enum role
+        datetime created_at
+    }
+
+    SUBJECTS {
+        int id PK
+        varchar name
+        text description
+    }
+
+    SCHEDULE {
+        int id PK
+        int subject_id FK
+        int day_of_week
+        enum week_type
+        time start_time
+        time end_time
+        enum lesson_type
+        varchar teacher
+        varchar room
+    }
+
+    MATERIALS {
+        int id PK
+        int subject_id FK
+        varchar name
+        varchar file_path
+        varchar file_type
+        boolean is_external
+        datetime created_at
+    }
+
+    DEADLINES {
+        int id PK
+        int user_id FK
+        int subject_id FK
+        varchar custom_subject
+        varchar title
+        text description
+        date due_date
+        varchar priority
+        boolean completed
+        datetime created_at
+        datetime updated_at
+    }
+
+    FEEDBACK {
+        int id PK
+        int user_id FK
+        varchar name
+        varchar email
+        text message
+        enum status
+        datetime created_at
+    }
+
+    AUTH_ATTEMPTS {
+        char attempt_key PK
+        int attempts
+        datetime expires_at
+    }
+```
+
+### Связи между таблицами
+
+| Родительская таблица | Дочерняя таблица | Тип связи |
+|---|---|---|
+| users | deadlines | Один ко многим |
+| users | feedback | Один ко многим, необязательная |
+| subjects | schedule | Один ко многим |
+| subjects | materials | Один ко многим |
+| subjects | deadlines | Один ко многим, необязательная |
+
+Таблица auth_attempts используется для ограничения
+количества попыток авторизации и регистрации.
+
 
 ## Безопасность
 
