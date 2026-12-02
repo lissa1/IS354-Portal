@@ -48,6 +48,38 @@ https://i354b.alwaysdata.net/
 
 ## Технологический стек
 
+## Интерфейс проекта
+
+### Главная страница
+
+![Главная страница](screenshots/home.png)
+
+### Расписание занятий
+
+![Расписание](screenshots/schedule.png)
+
+### Учебные дисциплины
+
+![Предметы](screenshots/subjects.png)
+
+### Учебные материалы
+
+![Материалы](screenshots/materials.png)
+
+### Планировщик дедлайнов
+
+![Дедлайны](screenshots/deadlines.png)
+
+### Личный кабинет
+
+![Личный кабинет](screenshots/cabinet.png)
+
+### Административная панель
+
+![Административная панель](screenshots/admin.png)
+
+---
+
 ### Frontend
 
 - HTML5
