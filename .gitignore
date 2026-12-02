@@ -5,7 +5,14 @@
 .env.*
 
 # Учебные документы
-/materials/
+# Учебные материалы исключены.
+# Сохраняются только защитные файлы.
+/materials/*
+!/materials/.htaccess
+!/materials/uploads/
+/materials/uploads/*
+!/materials/uploads/.htaccess
+
 
 # Базы данных и резервные копии
 *.sql
