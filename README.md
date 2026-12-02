@@ -188,7 +188,7 @@ erDiagram
         varchar password_hash
         varchar group_name
         enum role
-        datetime created_at
+        timestamp created_at
     }
 
     SUBJECTS {
@@ -200,7 +200,7 @@ erDiagram
     SCHEDULE {
         int id PK
         int subject_id FK
-        int day_of_week
+        tinyint day_of_week
         enum week_type
         time start_time
         time end_time
@@ -216,7 +216,7 @@ erDiagram
         varchar file_path
         varchar file_type
         boolean is_external
-        datetime created_at
+        timestamp created_at
     }
 
     DEADLINES {
@@ -227,10 +227,10 @@ erDiagram
         varchar title
         text description
         date due_date
-        varchar priority
+        enum priority
         boolean completed
-        datetime created_at
-        datetime updated_at
+        timestamp created_at
+        timestamp updated_at
     }
 
     FEEDBACK {
@@ -240,7 +240,7 @@ erDiagram
         varchar email
         text message
         enum status
-        datetime created_at
+        timestamp created_at
     }
 
     AUTH_ATTEMPTS {
